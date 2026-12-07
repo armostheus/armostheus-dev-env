@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>armostheus-dev-env — Command &amp; Shortcut Cheatsheet</title>
+  <style>
+    :root {
+      --base: #1e1e2e;
+      --mantle: #181825;
+      --crust: #11111b;
+      --surface0: #313244;
+      --surface1: #45475a;
+      --surface2: #585b70;
+      --text: #cdd6f4;
+      --subtext1: #bac2de;
+      --subtext0: #a6adc8;
+      --blue: #89b4fa;
+      --lavender: #b4befe;
+      --mauve: #cba6f7;
+      --green: #a6e3a1;
+      --peach: #fab387;
+      --teal: #94e2d5;
+      --yellow: #f9e2af;
+      --red: #f38ba8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--base);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--mantle) 0%, #242438 100%);
+      border: 1px solid var(--surface0);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--lavender);
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      color: var(--subtext0);
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--surface0);
+      color: var(--text);
+      border: 1px solid var(--surface1);
+    }
+
+    .badge.ghostty { color: var(--peach); }
+    .badge.tmux { color: var(--green); }
+    .badge.nvim { color: var(--blue); }
+    .badge.theme { color: var(--mauve); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      align-items: center;
+    }
+
+    #search {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--surface1);
+      background-color: var(--mantle);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    #search:focus {
+      border-color: var(--blue);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      background-color: var(--mantle);
+      color: var(--subtext1);
+      border: 1px solid var(--surface0);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--surface2);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background-color: var(--blue);
+      color: var(--crust);
+      border-color: var(--blue);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    section.card {
+      background-color: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.1rem 1.5rem;
+      background-color: rgba(49, 50, 68, 0.45);
+      border-bottom: 1px solid var(--surface0);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .accent-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-peach { background-color: var(--peach); }
+    .dot-green { background-color: var(--green); }
+    .dot-blue { background-color: var(--blue); }
+    .dot-mauve { background-color: var(--mauve); }
+    .dot-teal { background-color: var(--teal); }
+
+    .card-meta {
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--subtext0);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtext0);
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--surface0);
+      background-color: rgba(17, 17, 27, 0.35);
+    }
+
+    td {
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid rgba(49, 50, 68, 0.6);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(49, 50, 68, 0.25);
+    }
+
+    .cmd-cell {
+      width: 44%;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+    }
+
+    .desc-cell {
+      color: var(--subtext1);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background-color: var(--surface0);
+      border: 1px solid var(--surface1);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      box-shadow: 0 1px 0 var(--crust);
+    }
+
+    code {
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: var(--teal);
+      background-color: var(--crust);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--surface0);
+      word-break: break-all;
+    }
+
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      background-color: var(--surface0);
+      color: var(--subtext1);
+      border: 1px solid var(--surface1);
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--surface1);
+      color: var(--text);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--green);
+      color: var(--crust);
+      border-color: var(--green);
+    }
+
+    .subhead {
+      background-color: rgba(49, 50, 68, 0.3);
+      color: var(--lavender);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.55rem 1.5rem;
+    }
+
+    .note-box {
+      margin-top: 1.75rem;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--mantle);
+      border: 1px solid var(--surface0);
+      border-left: 4px solid var(--mauve);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--subtext1);
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--subtext0);
+      font-size: 0.82rem;
+      margin-top: 2.5rem;
+    }
+
+    @media (max-width: 720px) {
+      td, th { padding: 0.75rem 1rem; }
+      .cmd-cell { width: auto; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 1px solid var(--surface0); padding: 0.5rem 0; }
+      td { border: none; padding: 0.3rem 1rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .controls, .copy-btn { display: none; }
+      section.card, header, .note-box {
+        background: #fff;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      code, kbd { background: #f3f4f6; color: #111; border-color: #bbb; }
+      .desc-cell, .card-meta, .title-group p { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>armostheus-dev-env Cheatsheet</h1>
+        <p>Complete command &amp; keybinding reference for macOS + Ghostty + tmux + Neovim</p>
+      </div>
+      <div class="badges">
+        <span class="badge ghostty">Ghostty</span>
+        <span class="badge tmux">tmux (Prefix: Ctrl+A)</span>
+        <span class="badge nvim">Neovim (Leader: Space)</span>
+        <span class="badge theme">Catppuccin Mocha</span>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Filter commands, shortcuts, or descriptions..." autocomplete="off" />
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="setup">Setup &amp; Sync</button>
+        <button class="pill" data-filter="ghostty">Ghostty</button>
+        <button class="pill" data-filter="tmux">tmux</button>
+        <button class="pill" data-filter="nvim">Neovim</button>
+        <button class="pill" data-filter="files">Config Paths</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Setup & Dotfiles Management -->
+      <section class="card" data-category="setup">
+        <div class="card-header">
+          <h2><span class="accent-dot dot-mauve"></span> Setup, Install &amp; Dotfiles Sync</h2>
+          <span class="card-meta">~/armostheus-dev-env</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>What It Does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>curl -fsSL https://raw.githubusercontent.com/armostheus/armostheus-dev-env/main/install.sh | bash</code>
+                  <button class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/armostheus/armostheus-dev-env/main/install.sh | bash">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">One-command setup on any fresh macOS machine (installs Homebrew, packages, Nerd Font, clones repo, backs up existing configs, creates symlinks &amp; alias).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>chmod +x install.sh &amp;&amp; ./install.sh</code>
+                  <button class="copy-btn" data-copy="chmod +x install.sh && ./install.sh">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Make the installer executable and run it locally.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>cd ~/armostheus-dev-env &amp;&amp; git add -A &amp;&amp; git commit -m "Update config" &amp;&amp; git push</code>
+                  <button class="copy-btn" data-copy='cd ~/armostheus-dev-env && git add -A && git commit -m "Update config" && git push'>Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Commit and push any local config tweaks (including <code>lazy-lock.json</code>) to GitHub.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>brew install tmux neovim ripgrep fd</code>
+                  <button class="copy-btn" data-copy="brew install tmux neovim ripgrep fd">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Core CLI tools installed by your setup script.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>brew install --cask font-jetbrains-mono-nerd-font</code>
+                  <button class="copy-btn" data-copy="brew install --cask font-jetbrains-mono-nerd-font">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Installs JetBrainsMono Nerd Font for icons in Neovim and statuslines.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. Ghostty -->
+      <section class="card" data-category="ghostty">
+        <div class="card-header">
+          <h2><span class="accent-dot dot-peach"></span> Ghostty Terminal</h2>
+          <span class="card-meta">~/.config/ghostty/config</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Shortcut / Command</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cmd-cell"><kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>,</kbd></td>
+              <td class="desc-cell">Reload Ghostty configuration immediately without restarting.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+              <td class="desc-cell">Toggle fullscreen on the fly (default startup is set to <code>fullscreen = non-native</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>ghostty +list-themes</code>
+                  <button class="copy-btn" data-copy="ghostty +list-themes">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">List all exact case-sensitive built-in Ghostty theme names (active: <code>Catppuccin Mocha</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. tmux -->
+      <section class="card" data-category="tmux">
+        <div class="card-header">
+          <h2><span class="accent-dot dot-green"></span> tmux Workspace Manager</h2>
+          <span class="card-meta">Prefix: Ctrl+A &nbsp;|&nbsp; ~/.tmux.conf</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Shortcut / Command</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="2" class="subhead">Session Management (CLI)</td></tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>tmux new -s project-name</code>
+                  <button class="copy-btn" data-copy="tmux new -s project-name">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Start a new named tmux session for a project.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>tmux ls</code>
+                  <button class="copy-btn" data-copy="tmux ls">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">List all active background tmux sessions.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>tmux a -t project-name</code>
+                  <button class="copy-btn" data-copy="tmux a -t project-name">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Re-attach to an existing named session.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>tmux source ~/.tmux.conf</code>
+                  <button class="copy-btn" data-copy="tmux source ~/.tmux.conf">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Reload tmux config from outside or inside the shell.</td>
+            </tr>
+
+            <tr><td colspan="2" class="subhead">Inside tmux (Press Ctrl+A, release, then press key)</td></tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>d</kbd></td>
+              <td class="desc-cell">Detach from the current session (keeps processes running in background).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>s</kbd></td>
+              <td class="desc-cell">Open interactive session picker to switch between projects.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>|</kbd></td>
+              <td class="desc-cell">Split pane left / right (opens in the current working directory).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>-</kbd></td>
+              <td class="desc-cell">Split pane top / bottom (opens in the current working directory).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>h</kbd> / <kbd>j</kbd> / <kbd>k</kbd> / <kbd>l</kbd></td>
+              <td class="desc-cell">Move between panes using Vim directional keys.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>z</kbd></td>
+              <td class="desc-cell">Zoom / unzoom the active pane to fill the screen temporarily.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>c</kbd></td>
+              <td class="desc-cell">Create a new window (tab); windows are 1-indexed and auto-renumbered.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>1</kbd>–<kbd>9</kbd></td>
+              <td class="desc-cell">Jump directly to window 1 through 9.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>r</kbd></td>
+              <td class="desc-cell">Reload <code>~/.tmux.conf</code> instantly and display confirmation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 4. Neovim -->
+      <section class="card" data-category="nvim">
+        <div class="card-header">
+          <h2><span class="accent-dot dot-blue"></span> Neovim (armostheus-dev-env)</h2>
+          <span class="card-meta">Leader: &lt;Space&gt; &nbsp;|&nbsp; ~/.config/armostheus-dev-env/init.lua</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Shortcut / Command</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="2" class="subhead">Launching Side-by-Side</td></tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>nvim</code>
+                  <button class="copy-btn" data-copy="nvim">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Launches your custom config via alias (<code>NVIM_APPNAME=armostheus-dev-env nvim</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">
+                <div class="copy-wrap">
+                  <code>
+vim</code>
+                  <button class="copy-btn" data-copy="
+vim">Copy</button>
+                </div>
+              </td>
+              <td class="desc-cell">Bypasses the shell alias to launch the machine's original <code>~/.config/nvim</code> config.</td>
+            </tr>
+
+            <tr><td colspan="2" class="subhead">Custom Plugin Keymaps</td></tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Space</kbd> + <kbd>e</kbd></td>
+              <td class="desc-cell"><strong>Nvim-Tree:</strong> Toggle the file explorer sidebar (32 columns wide, with Nerd Font icons).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Space</kbd> + <kbd>f</kbd> + <kbd>f</kbd></td>
+              <td class="desc-cell"><strong>Telescope:</strong> Fuzzy-find files by name in the current project.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Space</kbd> + <kbd>f</kbd> + <kbd>g</kbd></td>
+              <td class="desc-cell"><strong>Telescope:</strong> Live grep (search text across project files using <code>ripgrep</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>Space</kbd> + <kbd>f</kbd> + <kbd>b</kbd></td>
+              <td class="desc-cell"><strong>Telescope:</strong> List and switch between open buffers.</td>
+            </tr>
+
+            <tr><td colspan="2" class="subhead">Plugin &amp; Health Management Commands</td></tr>
+            <tr>
+              <td class="cmd-cell"><code>:Lazy</code></td>
+              <td class="desc-cell">Open the <code>lazy.nvim</code> plugin manager UI (install, update, clean, check status).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>:TSUpdateSync</code></td>
+              <td class="desc-cell">Synchronously update/compile all Treesitter parsers (Lua, Vim, Bash, JSON, Markdown, Python, Java, TypeScript, Rust, C, C++).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>:TSInstall &lt;lang&gt;</code></td>
+              <td class="desc-cell">Install a specific Treesitter language parser on demand.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>:checkhealth</code></td>
+              <td class="desc-cell">Run Neovim diagnostics (verify True Color <code>Tc</code>, tmux integration, clipboard, and plugins).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>:LualineNotices</code></td>
+              <td class="desc-cell">Inspect any Lualine configuration warnings or notices.</td>
+            </tr>
+
+            <tr><td colspan="2" class="subhead">Configured Editing Workflows</td></tr>
+            <tr>
+              <td class="cmd-cell"><kbd>12j</kbd> / <kbd>7k</kbd></td>
+              <td class="desc-cell">Jump up or down by exact line count using enabled <code>relativenumber</code>.</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><kbd>yy</kbd> / <kbd>p</kbd></td>
+              <td class="desc-cell">Yank &amp; paste directly with the macOS system clipboard (<code>clipboard = 'unnamedplus'</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>/word</code> vs <code>/Word</code></td>
+              <td class="desc-cell">Smart-case search: lowercase searches are case-insensitive; adding an uppercase letter switches to case-sensitive.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 5. Config Paths & Symlinks -->
+      <section class="card" data-category="files">
+        <div class="card-header">
+          <h2><span class="accent-dot dot-teal"></span> Repository &amp; Symlink Map</h2>
+          <span class="card-meta">Safe Side-by-Side Layout</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Repo Source File</th>
+              <th>System Symlink / Backup Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cmd-cell"><code>~/armostheus-dev-env/ghostty/config</code></td>
+              <td class="desc-cell">Linked to <code>~/.config/ghostty/config</code> (original backed up to <code>config.bak</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>~/armostheus-dev-env/tmux/.tmux.conf</code></td>
+              <td class="desc-cell">Linked to <code>~/.tmux.conf</code> (original backed up to <code>.tmux.conf.bak</code>).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>~/armostheus-dev-env/nvim/</code></td>
+              <td class="desc-cell">Linked to <code>~/.config/armostheus-dev-env</code> (original <code>~/.config/nvim</code> untouched).</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell"><code>~/.zshrc</code></td>
+              <td class="desc-cell">Appends <code>alias nvim="NVIM_APPNAME=armostheus-dev-env nvim"</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="note-box">
+      <strong>Workflow Golden Rule:</strong> Use <strong>Ghostty</strong> strictly as a single fullscreen window (no Ghostty tabs/splits), <strong>tmux</strong> for all project sessions, windows, and panes, and <strong>Neovim</strong> for editing code inside a tmux pane.
+    </div>
+
+    <footer>
+      armostheus-dev-env &bull; Styled in Catppuccin Mocha &bull; Press <kbd>Cmd</kbd>+<kbd>P</kbd> to print or save as PDF
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const pills = document.querySelectorAll('.pill');
+    const cards = document.querySelectorAll('section.card');
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      cards.forEach(card => {
+        const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+        if (!categoryMatch) {
+          card.classList.add('hidden');
+          return;
+        }
+
+        const rows = card.querySelectorAll('tbody tr');
+        let visibleRows = 0;
+
+        rows.forEach(row => {
+          if (row.querySelector('.subhead')) {
+            row.classList.toggle('hidden', query.length > 0);
+            return;
+          }
+          const text = row.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          row.classList.toggle('hidden', !match);
+          if (match) visibleRows++;
+        });
+
+        card.classList.toggle('hidden', visibleRows === 0);
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = pill.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1400);
+        } catch (err) {
+          btn.textContent = 'Error';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
